@@ -1,0 +1,120 @@
+"#우회전 (CW) 좌회전 (CCW)
+#N → E       N → W
+#E → S       E → N
+#S → W       S → E
+#W → N       W → S
+n = int(input())
+
+for i in range(n):
+    fence = input()
+    
+    cw = 0
+    ccw = 0
+    result = """"
+    
+    for j in range(len(fence)-1):
+        if fence[j] == fence[j+1]:
+            pass
+        elif fence[j] == 'N' and fence[j+1] == 'E':
+            cw += 1
+        elif fence[j] == 'E' and fence[j+1] == 'S':
+            cw += 1
+        elif fence[j] == 'S' and fence[j+1] == 'W':
+            cw += 1
+        elif fence[j] == 'W' and fence[j+1] == 'N':
+            cw += 1
+        else:
+            ccw +=1
+    
+    if cw > ccw:
+        result = ""CW""
+    else:
+        result = ""CCW""
+    
+    print(result)
+    
+    
+    
+    
+"
+"n = int(input())
+
+farm = []
+for i in range(1003):
+    farm.append([0] * 1003)
+
+comfortable = 0
+
+for i in range(n):
+    x, y = map(int, input().split())
+
+    x = x + 1
+    y = y + 1
+
+    farm[x][y] = 1
+
+    neighbors = [[x-1, y], [x+1, y],
+                 [x, y-1], [x, y+1]]
+
+    count = 0
+
+    for j in range(4):
+        nx = neighbors[j][0]
+        ny = neighbors[j][1]
+
+        # 주변에 소가 있는 경우
+        if farm[nx][ny] == 1:
+            count += 1
+
+            other = farm[nx-1][ny] + farm[nx+1][ny] + farm[nx][ny-1] + farm[nx][ny+1]
+                    
+
+            # 주변 소가 comfortable 상태가 됨
+            if other == 3:
+                comfortable += 1
+
+            # 주변 소가 comfortable 상태를 잃음
+            elif other == 4:
+                comfortable -= 1
+
+    # 새로 추가된 소도 comfortable인지 확인
+    if count == 3:
+        comfortable += 1
+
+    print(comfortable)
+"
+"n = int(input())
+
+zodiac = [""Ox"", ""Tiger"", ""Rabbit"", ""Dragon"",
+          ""Snake"", ""Horse"", ""Goat"", ""Monkey"",
+          ""Rooster"", ""Dog"", ""Pig"", ""Rat""]
+
+years = {""Bessie"": 0}
+
+for i in range(n):
+    words = input().split()
+
+    name = words[0]
+    direction = words[3]
+    animal = words[4]
+    reference = words[7]
+
+    year = years[reference]
+
+    if direction == ""previous"":
+        year -= 1
+
+        while zodiac[year % 12] != animal:
+            year -= 1
+
+    else:
+        year += 1
+
+        while zodiac[year % 12] != animal:
+            year += 1
+
+    years[name] = year
+
+print(abs(years[""Elsie""]))
+
+"
