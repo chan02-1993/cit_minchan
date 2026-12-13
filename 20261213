@@ -1,0 +1,73 @@
+"n, l = map(int, input().split())
+papers = list(map(int, input().split()))
+
+#내림차순 정렬
+papers.sort(key=lambda x:-x)
+
+#L을 고려하지 않은 h-index 구하기
+h = 0
+
+for i in range(n):
+    if papers[i] >= i+1:
+        h += 1
+    else:
+        break
+
+#L이 허용하는 한 citation값 등가 시키기
+for i in range(n):
+    if papers[i] == h and l > 0:
+        papers[i] += 1
+        l -= 1
+
+#L을 고려한 h-index값 구하기
+result = 0        
+
+for i in range(n):
+    if papers[i] >= i + 1:
+        result += 1
+    else:
+        break
+    
+print(result)
+
+
+"
+"#우회전 (CW) 좌회전 (CCW)
+#N → E       N → W
+#E → S       E → N
+#S → W       S → E
+#W → N       W → S
+n = int(input())
+
+for i in range(n):
+    fence = input()
+    
+    cw = 0
+    ccw = 0
+    result = """"
+    
+    for j in range(len(fence)-1):
+        if fence[j] == fence[j+1]:
+            pass
+        elif fence[j] == 'N' and fence[j+1] == 'E':
+            cw += 1
+        elif fence[j] == 'E' and fence[j+1] == 'S':
+            cw += 1
+        elif fence[j] == 'S' and fence[j+1] == 'W':
+            cw += 1
+        elif fence[j] == 'W' and fence[j+1] == 'N':
+            cw += 1
+        else:
+            ccw +=1
+    
+    if cw > ccw:
+        result = ""CW""
+    else:
+        result = ""CCW""
+    
+    print(result)
+    
+    
+    
+    
+"
